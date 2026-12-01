@@ -1,8 +1,8 @@
 import "dotenv/config"
 
-export async function getInputRaw(day: number): Promise<string> {
+export async function getInputRaw(year: number, day: number): Promise<string> {
     const sessionCookie = process.env.SESSION_COOKIE
-    const url = `https://adventofcode.com/2025/day/${day}/input`;
+    const url = `https://adventofcode.com/${year}/day/${day}/input`;
 
     const res = await fetch(url, {
         method: "GET",
