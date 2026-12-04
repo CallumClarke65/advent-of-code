@@ -1,6 +1,7 @@
 import "dotenv/config"
 import { getInputRaw } from "../../shared/getInputRaw";
 import { Stopwatch } from "../../shared/stopwatch";
+import { parseForest } from "./shared";
 
 async function main() {
     const rawInput = await getInputRaw(2026, 3)
@@ -13,10 +14,6 @@ async function main() {
     console.log(`There are ${findSquareCount(forest)} squares in the forest`)
 
     console.log(`Elapsed time - ${sw.stop()}`)
-}
-
-export function parseForest(rawInput: string): string[][] {
-    return rawInput.split('\n').map(r => r.split(''))
 }
 
 export function findSquareCount(forest: string[][]): number {
